@@ -1,0 +1,102 @@
+/* 홈의 두 작품과 상세 페이지의 시점 선택 */
+.work-kicker, .work-type {
+  font: 650 .72rem/1.5 var(--font-brand);
+  letter-spacing: .14em;
+  color: #466253;
+  text-transform: uppercase;
+}
+.opening-intro {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  margin: clamp(2rem, 4.5vw, 4rem) 0 2rem;
+}
+.opening-intro h1 {
+  margin-top: .85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4.5vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: 1.19;
+}
+.opening-note { padding-left: 1.25rem; border-left: 2px solid #9ba98c; }
+.opening-note p { font-size: clamp(.9rem, 1.2vw, 1.05rem); }
+.opening-note .line-link { margin-top: .5rem; }
+.work-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2.69fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.work-frame {
+  width: 100%;
+}
+.gate-work .work-frame { background: #e2e7db; }
+.hanger-work .work-frame { background: #302e2a; }
+.work-frame img { display: block; height: auto; width: 100%; object-fit: contain; }
+.work-label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-top: .9rem;
+}
+.work-label .work-type { grid-column: 1 / -1; font-size: .65rem; }
+.work-label h2 { font-size: clamp(1.5rem, 2.2vw, 2.3rem); line-height: 1.4; }
+.work-arrow { grid-column: 2; font-size: 1.35rem; padding-left: .4rem; }
+.featured-work p { font-size: .87rem; }
+.featured-work:hover h2, .featured-work:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.work-opening { padding-bottom: clamp(2rem, 4.5vw, 4rem); }
+.work-gallery { padding: clamp(2rem, 4vw, 3.5rem) 0; border-bottom: 1px solid var(--line); }
+.work-gallery h2 { margin: .4rem 0 1.25rem; }
+.view-selector { min-width: 0; margin: 0; padding: 0; border: 0; }
+.view-choice, .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.view-selector label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  margin: 0 .25rem .35rem 0;
+  border: 1px solid #a7b2a5;
+  border-radius: .2rem;
+  cursor: pointer;
+  font-size: .88rem;
+}
+.view-choice:checked + label { background: var(--ink); border-color: var(--ink); color: white; }
+.view-choice:focus-visible + label { outline: 3px solid #448169; outline-offset: 2px; }
+.view-panel { display: none; margin: .65rem 0 0; }
+.choice-1:checked ~ .panel-1, .choice-2:checked ~ .panel-2,
+.choice-3:checked ~ .panel-3, .choice-4:checked ~ .panel-4 { display: block; }
+.view-panel a {
+  display: block;
+  background: #e7e9e2;
+  cursor: zoom-in;
+}
+.view-panel img {
+  width: 100%;
+  height: clamp(14rem, 37vw, 28rem);
+  object-fit: contain;
+}
+.view-panel figcaption { margin-top: .7rem; color: var(--text); font-size: .9rem; }
+@media (max-width: 700px) {
+  .opening-intro { grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 1.5rem; }
+  .opening-intro h1 { font-size: clamp(2.35rem, 8vw, 3.3rem); }
+  .opening-note { padding-left: .8rem; }
+  .work-pair { grid-template-columns: 1fr; gap: 1.7rem; }
+  .work-frame { height: auto; }
+  .gate-work .work-frame img { height: auto; }
+  .hanger-work .work-frame img { height: clamp(16rem, 70vw, 24rem); }
+  .view-selector label { padding-inline: .7rem; margin-right: .08rem; }
+}
